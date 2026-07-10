@@ -158,7 +158,7 @@ export function createClaudeCliProvider(runner?: ProcessRunner): CommandLineProv
       id: "claude-cli",
       name: "Claude CLI",
       command: "claude",
-      statusArgs: ["auth", "status", "--output-format", "json"],
+      statusArgs: ["auth", "status", "--json"],
       models: ["sonnet", "haiku", "opus"],
       structuredOutput: "strict",
       async prepare(request) {
