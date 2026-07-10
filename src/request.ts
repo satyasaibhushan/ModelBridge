@@ -68,11 +68,14 @@ export function parseGenerateRequest(value: unknown): GenerateRequest {
     );
   }
 
+  const provider = parseProvider(value.provider);
+  const output = parseOutput(value.output);
+
   return {
     prompt: value.prompt,
-    ...(parseProvider(value.provider) ? { provider: parseProvider(value.provider) } : {}),
+    ...(provider ? { provider } : {}),
     ...(value.model ? { model: value.model } : {}),
-    ...(parseOutput(value.output) ? { output: parseOutput(value.output) } : {}),
+    ...(output ? { output } : {}),
     ...(value.timeoutMs ? { timeoutMs: value.timeoutMs as number } : {}),
   };
 }
