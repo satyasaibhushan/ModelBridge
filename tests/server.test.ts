@@ -9,6 +9,8 @@ const provider: ModelProvider = {
     return {
       id: "claude-cli",
       name: "Claude CLI",
+      available: true,
+      authenticated: true,
       ready: true,
       detail: "Ready",
       models: ["sonnet"],

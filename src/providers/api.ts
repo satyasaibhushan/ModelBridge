@@ -38,6 +38,8 @@ abstract class ApiProvider implements ModelProvider {
     return Promise.resolve({
       id: this.id,
       name: this.name,
+      available: true,
+      authenticated: Boolean(this.apiKey),
       ready: Boolean(this.apiKey),
       detail: this.apiKey ? "Ready" : `${this.keyEnvironmentName()} is not set`,
       models: [this.defaultModel],

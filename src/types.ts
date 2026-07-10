@@ -44,6 +44,8 @@ export type StructuredOutputSupport = "strict" | "validated";
 export interface ProviderStatus {
   id: ProviderId;
   name: string;
+  available: boolean;
+  authenticated: boolean;
   ready: boolean;
   detail: string;
   models: string[];

@@ -54,7 +54,7 @@ export class CommandLineProvider implements ModelProvider {
   async status(): Promise<ProviderStatus> {
     const executable = this.executableFinder(this.definition.command);
     if (!executable) {
-      return this.statusResult(false, `${this.definition.command} is not installed`);
+      return this.statusResult(false, false, `${this.definition.command} is not installed`);
     }
 
     const result = await this.runner({
@@ -68,8 +68,8 @@ export class CommandLineProvider implements ModelProvider {
       stderr: error instanceof Error ? error.message : String(error),
     }));
 
-    if (result.exitCode === 0) return this.statusResult(true, "Ready");
-    return this.statusResult(false, conciseFailure(result));
+    if (result.exitCode === 0) return this.statusResult(true, true, "Ready");
+    return this.statusResult(true, false, conciseFailure(result));
   }
 
   async generate(request: GenerateRequest): Promise<GenerateResult> {
@@ -119,11 +119,17 @@ export class CommandLineProvider implements ModelProvider {
     });
   }
 
-  private statusResult(ready: boolean, detail: string): ProviderStatus {
+  private statusResult(
+    available: boolean,
+    authenticated: boolean,
+    detail: string,
+  ): ProviderStatus {
     return {
       id: this.id,
       name: this.definition.name,
-      ready,
+      available,
+      authenticated,
+      ready: available && authenticated,
       detail,
       models: this.definition.models,
       structuredOutput: this.definition.structuredOutput,
@@ -132,10 +138,18 @@ export class CommandLineProvider implements ModelProvider {
 }
 
 function conciseFailure(result: ProcessResult): string {
-  const message = (result.stderr || result.stdout || "Provider command failed")
+  const lines = `${result.stderr}\n${result.stdout}`
     .replace(/\x1b\[[0-9;]*m/g, "")
-    .trim();
-  return message.slice(0, 1_000);
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const significant = lines.filter(
+    (line) => !/^\d{4}-\d{2}-\d{2}T\S+\s+WARN\b/.test(line) && !/^WARN\b/.test(line),
+  );
+  const message = (significant.length > 0 ? significant : lines)
+    .slice(-8)
+    .join("\n");
+  return (message || "Provider command failed").slice(-1_000);
 }
 
 function modelArgs(model: string | undefined): string[] {

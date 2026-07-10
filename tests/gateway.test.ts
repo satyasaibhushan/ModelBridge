@@ -9,6 +9,8 @@ function provider(id: ProviderId, ready: boolean): ModelProvider {
       return {
         id,
         name: id,
+        available: ready,
+        authenticated: ready,
         ready,
         detail: ready ? "Ready" : "Unavailable",
         models: [],
