@@ -46,7 +46,7 @@ export class CommandLineProvider implements ModelProvider {
   constructor(
     private readonly definition: CommandLineDefinition,
     private readonly runner: ProcessRunner = runProcess,
-    private readonly executableFinder: (command: string) => string | null = findExecutable,
+    private readonly executableFinder: typeof findExecutable = findExecutable,
   ) {
     this.id = definition.id;
   }
@@ -166,7 +166,10 @@ function stdoutResult(result: ProcessResult): Promise<{ text: string }> {
   return Promise.resolve({ text: result.stdout.trim() });
 }
 
-export function createClaudeCliProvider(runner?: ProcessRunner): CommandLineProvider {
+export function createClaudeCliProvider(
+  runner?: ProcessRunner,
+  executableFinder?: typeof findExecutable,
+): CommandLineProvider {
   return new CommandLineProvider(
     {
       id: "claude-cli",
@@ -219,10 +222,14 @@ export function createClaudeCliProvider(runner?: ProcessRunner): CommandLineProv
       },
     },
     runner,
+    executableFinder,
   );
 }
 
-export function createCodexCliProvider(runner?: ProcessRunner): CommandLineProvider {
+export function createCodexCliProvider(
+  runner?: ProcessRunner,
+  executableFinder?: typeof findExecutable,
+): CommandLineProvider {
   return new CommandLineProvider(
     {
       id: "codex-cli",
@@ -259,10 +266,14 @@ export function createCodexCliProvider(runner?: ProcessRunner): CommandLineProvi
       },
     },
     runner,
+    executableFinder,
   );
 }
 
-export function createCursorCliProvider(runner?: ProcessRunner): CommandLineProvider {
+export function createCursorCliProvider(
+  runner?: ProcessRunner,
+  executableFinder?: typeof findExecutable,
+): CommandLineProvider {
   return new CommandLineProvider(
     {
       id: "cursor-cli",
@@ -291,10 +302,14 @@ export function createCursorCliProvider(runner?: ProcessRunner): CommandLineProv
       },
     },
     runner,
+    executableFinder,
   );
 }
 
-export function createCopilotCliProvider(runner?: ProcessRunner): CommandLineProvider {
+export function createCopilotCliProvider(
+  runner?: ProcessRunner,
+  executableFinder?: typeof findExecutable,
+): CommandLineProvider {
   return new CommandLineProvider(
     {
       id: "copilot-cli",
@@ -325,5 +340,6 @@ export function createCopilotCliProvider(runner?: ProcessRunner): CommandLinePro
       },
     },
     runner,
+    executableFinder,
   );
 }

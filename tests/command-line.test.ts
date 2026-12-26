@@ -7,6 +7,8 @@ import {
 } from "../src/providers";
 import type { ProcessRequest, ProcessRunner } from "../src/process";
 
+const fakeExecutableFinder = (command: string) => command;
+
 function fakeRunner(
   handler: (request: ProcessRequest) => { stdout?: string; stderr?: string; exitCode?: number },
 ): ProcessRunner {
@@ -28,6 +30,7 @@ describe("command-line providers", () => {
           stdout: JSON.stringify({ result: '{"summary":"done"}', structured_output: { summary: "done" } }),
         };
       }),
+      fakeExecutableFinder,
     );
 
     const result = await provider.generate({
@@ -57,6 +60,7 @@ describe("command-line providers", () => {
         Bun.write(request.args[outputIndex]!, '{"ok":true}');
         return {};
       }),
+      fakeExecutableFinder,
     );
 
     const result = await provider.generate({
@@ -83,6 +87,7 @@ describe("command-line providers", () => {
         invocation = request;
         return { stdout: "answer" };
       }),
+      fakeExecutableFinder,
     );
 
     await provider.generate({ prompt: "Hello" });
@@ -98,6 +103,7 @@ describe("command-line providers", () => {
         invocation = request;
         return { stdout: "answer" };
       }),
+      fakeExecutableFinder,
     );
 
     await provider.generate({ prompt: "Hello" });

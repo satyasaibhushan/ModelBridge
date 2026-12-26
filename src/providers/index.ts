@@ -4,9 +4,4 @@ export {
   createCopilotCliProvider,
   createCursorCliProvider,
 } from "./command-line";
-export {
-  ClaudeApiProvider,
-  CodexApiProvider,
-  createClaudeApiProvider,
-  createCodexApiProvider,
-} from "./api";
+export { createClaudeApiProvider, createCodexApiProvider } from "./api";
